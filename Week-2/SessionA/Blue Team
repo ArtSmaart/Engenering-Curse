@@ -1,4 +1,4 @@
-CIS 4.4 — Firewall on Servers
+1․ CIS 4.4 — Firewall on Servers
 
 
 Windows Server 2019-ի պաշտպանություն
@@ -24,3 +24,40 @@ Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True
 
 Քայլ 4․ Ստուգել արդյունքը
 Get-NetFirewallProfile | Select-Object Name, Enabled
+
+
+---------------------------------------------------------------------------------------------------------
+
+2․ Cover CIS control 4.5 ( Windows workstation ),
+Windows Firewall-ի կարգավորում։
+
+Քայլ 1․ Բացել PowerShell-ը (PowerShell-ը Administrator իրավունքներով։)
+windows 10-PC01-ում։
+
+Քայլ 2․ Ստուգել Firewall-ի ներկա վիճակը։
+Get-NetFirewallProfile
+
+Կտեսնես երեք պրոֆիլ՝
+- Domain
+- Private
+- Public
+Եթե Enabled արժեքը False է, Firewall-ն անջատված է տվյալ պրոֆիլում։
+
+Քայլ 3․ Միացնել Firewall-ը
+Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True
+
+Քայլ 4․ Սահմանում ենք մուտքային և ելքային կապերի քաղաքականությունը։
+
+Set-NetFirewallProfile -Profile Domain,Private,Public -DefaultInboundAction Block -DefaultOutboundAction Allow
+
+Այս հրամանը՝
+- DefaultInboundAction Block — արգելափակում է չթույլատրված մուտքային կապերը։
+- DefaultOutboundAction Allow —  թույլատրում է ելքային կապերը։
+
+Ստուգում ենք  Firewall ծառայությունը
+Get-Service MpsSvc
+Արդյունքում պետք է տեսնենք՝
+Name     Status
+MpsSvc   Running
+MpsSvc-ը Windows Defender Firewall ծառայությունն է։
+
