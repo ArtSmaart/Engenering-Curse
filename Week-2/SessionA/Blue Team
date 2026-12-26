@@ -1,1 +1,26 @@
+CIS 4.4 — Firewall on Servers
 
+
+Windows Server 2019-ի պաշտպանություն
+Քայլ 1․ Բացել PowerShell-ը (PowerShell-ը Administrator իրավունքներով։)
+Windows Server 2019 (DC01)։
+
+Քայլ 2․ Ստուգել Firewall-ի ներկայիս վիճակը 
+Get-NetFirewallProfile 
+
+Կտեսնենք երեք պրոֆիլ՝
+- Domain
+- Private
+- Public
+Փնտրում ենք Enabled դաշտը։
+
+Եթե գրված է False, Firewall-ն անջատված է։
+Եթե գրված է True, Firewall-ը միացված է։
+
+Քայլ 3․ Միացնել Firewall-ը
+Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True
+
+Այս հրամանը միացնում է Firewall-ը երեք պրոֆիլների համար։
+
+Քայլ 4․ Ստուգել արդյունքը
+Get-NetFirewallProfile | Select-Object Name, Enabled
