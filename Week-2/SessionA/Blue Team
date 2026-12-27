@@ -135,3 +135,25 @@ gpupdate /force
 
 Քայլ 4․ Ստուգում թարմացումները
 Get-HotFix  ցույց է տալիս տեղադրված թարմացումները։
+
+-------------------------------------------------------------------------------------------------------------------------
+Cover CIS control 10.1 ( Windows Workstation )
+
+Նպատակ՝ ապահովել համակարգչի պաշտպանությունը վիրուսներից և վնասակար ծրագրերից՝ օգտագործելով Windows Defender։
+Քայլ 1․ Ստուգել Windows Defender-ը
+PowerShell Run as Administrator։
+
+Get-MpComputerStatus
+
+Քայլ 2․ Միացնել Real-Time Protection-ը
+
+Set-MpPreference -DisableRealtimeMonitoring $false
+
+Քայլ 3․ Թարմացնել վիրուսների բազան
+Update-MpSignature
+
+Քայլ 4․ Կատարել ամբողջական ստուգում
+Start-MpScan -ScanType FullScan
+
+Քայլ 5․ Ստուգել պաշտպանության կարգավիճակը
+Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtectionEnabled,AntivirusSignatureLastUpdated
