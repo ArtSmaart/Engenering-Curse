@@ -86,3 +86,29 @@ Where-Object {
 }
 
 Disable-ADAccount -Identity $Guest
+
+4․ Cover CIS control 5.2 ( Widnows Server )
+
+
+Քայլ 1. Բացել Group Policy Management
+Սեղմել Win + R և մուտքագրել՝
+gpmc.msc
+
+corp.lab → Default Domain Policy → Edit։
+Քայլ 2. Գտնել Password Policy բաժինը
+Computer Configuration
+ → Policies
+ → Windows Settings
+ → Security Settings
+ → Account Policies
+ → Password Policy
+ 
+ Քայլ 3. Ստուգել կարգավորումները
+ Կարգավորումները ստուգել, որոնք արդեն միացված էին։
+
+Minimum Password Length	    14	Երկար գաղտնաբառերն ավելի դժվար է գուշակել։
+Enforce Password History	24	Կանխում է նախկին 24 գաղտնաբառերի կրկնակի օգտագործումը։
+Password Complexity	    Enabled	Պահանջում է տարբեր տեսակի նիշերի օգտագործում։
+
+Քայլ 4. Ստուգել արդյունքը
+Get-ADDefaultDomainPasswordPolicy
