@@ -61,3 +61,28 @@ Name     Status
 MpsSvc   Running
 MpsSvc-ը Windows Defender Firewall ծառայությունն է։
 
+3․ Cover CIS control 4.7 ( Widnows Server and Widnows workstation )
+
+windows 10-PC01-ում։
+
+Քայլ 1․ Գտնումենք  Guest հաշիվը՝ ըստ SID-ի և անջատում այն։
+
+$Guest = Get-LocalUser | Where-Object {
+    $_.SID.Value -match '-501$'
+}
+
+if ($Guest.Enabled) {
+    Disable-LocalUser -Name $Guest.Name
+}
+
+Քայլ 2 Windows Server — DC01
+Domain Controller-ում կատարում ենք՝
+
+Import-Module ActiveDirectory
+
+$Guest = Get-ADUser -Filter * -Properties SID |
+Where-Object {
+    $_.SID.Value -match '-501$'
+}
+
+Disable-ADAccount -Identity $Guest
