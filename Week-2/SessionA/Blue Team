@@ -60,6 +60,7 @@ Get-Service MpsSvc
 Name     Status
 MpsSvc   Running
 MpsSvc-ը Windows Defender Firewall ծառայությունն է։
+-----------------------------------------------------------------------------------------------------------------
 
 3․ Cover CIS control 4.7 ( Widnows Server and Widnows workstation )
 
@@ -87,6 +88,8 @@ Where-Object {
 
 Disable-ADAccount -Identity $Guest
 
+--------------------------------------------------------------------------------------------------------------
+
 4․ Cover CIS control 5.2 ( Widnows Server )
 
 
@@ -112,3 +115,23 @@ Password Complexity	    Enabled	Պահանջում է տարբեր տեսակի 
 
 Քայլ 4. Ստուգել արդյունքը
 Get-ADDefaultDomainPasswordPolicy
+
+--------------------------------------------------------------------------------------------------------------------
+
+5․ Cover CIS control 7.3 ( Windows Server )
+
+Քայլ 1․ Բացել Group Policy Editor
+Windows Server-ում սեղմում ենք  Win + R և գրում՝
+gpedit.msc
+Computer Configuration → Administrative Templates → Windows Components → Windows Update → Manage end user experience
+Քայլ 2․ Գտնում Configure Automatic Updates։
+1. Բացում կարգավորումը։
+2. Ընտրում Enabled։
+3. Ընտրում 4 - Auto download and schedule the install։
+4. Սեղմում Apply → OK։
+
+Քայլ 3․ PowerShell-ում՝
+gpupdate /force
+
+Քայլ 4․ Ստուգում թարմացումները
+Get-HotFix  ցույց է տալիս տեղադրված թարմացումները։
